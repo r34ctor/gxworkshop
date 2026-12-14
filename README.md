@@ -1,5 +1,5 @@
-# gxworkshop
-Getting started with the Great Expectations Python Library
+# GX Core - Getting Started
+Getting started with the Great Expectations Core Python Library
 
 Prerequisites:
 - Local installation of Python 3.10 to 3.14
