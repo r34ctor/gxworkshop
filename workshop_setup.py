@@ -17,11 +17,13 @@ passenger_count_expectation = gx.expectations.ExpectColumnValuesToBeBetween(
 fare_amount_expectation = gx.expectations.ExpectColumnValuesToBeBetween(column="fare_amount", min_value=0.1, max_value=10000, severity="warning")
 payment_type_expectation = gx.expectations.ExpectColumnValuesToBeInSet(column="payment_type", value_set=[1, 2, 3, 4], severity="warning")
 
+# Add Expectations to Expectation Suite
 suite = context.suites.add(gx.ExpectationSuite(name="first_suite"))
 suite.add_expectation(passenger_count_expectation)
 suite.add_expectation(fare_amount_expectation)
 suite.add_expectation(payment_type_expectation)
 
+# Connect the Expectation Suite to the Batch Definition
 validation_definition = gx.ValidationDefinition(
     name="first_validation_definition",
     suite = suite,
@@ -30,6 +32,7 @@ validation_definition = gx.ValidationDefinition(
 
 context.validation_definitions.add(validation_definition)
 
+# Create the list of actions that will be executed when the Checkpoint is run.
 action_list = [
     # This Action updates the Data Docs static website with the Validation
     #   Results after the Checkpoint is run.
@@ -38,6 +41,7 @@ action_list = [
     ),
 ]
 
+# Create the Checkpoint, linking the validation definition and the list of actions
 checkpoint_name = "first_checkpoint"
 checkpoint = gx.Checkpoint(
     name=checkpoint_name,
