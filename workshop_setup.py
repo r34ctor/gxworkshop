@@ -5,26 +5,25 @@ import great_expectations as gx
 context = gx.get_context(mode="file")
 
 # Connect to data.
-# Create Data Source, Data Asset, Batch Definition, and Batch.
+# Create Data Source, Data Asset, and Batch Definition
 data_source = context.data_sources.add_pandas("pandas")
 data_asset = data_source.add_dataframe_asset(name="pd dataframe asset")
-
 batch_definition = data_asset.add_batch_definition_whole_dataframe("batch definition")
 
-# Create Expectation.
-expectation = gx.expectations.ExpectColumnValuesToBeBetween(
+# Create Expectations
+passenger_count_expectation = gx.expectations.ExpectColumnValuesToBeBetween(
     column="passenger_count", min_value=1, max_value=6, severity="warning"
 )
 fare_amount_expectation = gx.expectations.ExpectColumnValuesToBeBetween(column="fare_amount", min_value=0.1, max_value=10000, severity="warning")
-payment_type_expectation = gx.expectations.ExpectColumnValuesToBeInSet(column="payment_type", value_set=[1, 2, 3], severity="warning")
+payment_type_expectation = gx.expectations.ExpectColumnValuesToBeInSet(column="payment_type", value_set=[1, 2, 3, 4], severity="warning")
 
 suite = context.suites.add(gx.ExpectationSuite(name="first_suite"))
-suite.add_expectation(expectation)
+suite.add_expectation(passenger_count_expectation)
 suite.add_expectation(fare_amount_expectation)
 suite.add_expectation(payment_type_expectation)
 
 validation_definition = gx.ValidationDefinition(
-    name="first_validation",
+    name="first_validation_definition",
     suite = suite,
     data = batch_definition
 )
@@ -39,7 +38,7 @@ action_list = [
     ),
 ]
 
-checkpoint_name = "my_checkpoint"
+checkpoint_name = "first_checkpoint"
 checkpoint = gx.Checkpoint(
     name=checkpoint_name,
     validation_definitions=[validation_definition],
