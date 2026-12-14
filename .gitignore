@@ -1,0 +1,8 @@
+# Virtual environments
+venv/
+.venv/
+
+#GX config files
+gx/
+
+.DS_Store
