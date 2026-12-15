@@ -3,7 +3,7 @@ import pandas as pd
 
 # Create the data frame from the CSV file
 df = pd.read_csv(
-    "data/taxi_data_1.csv"
+    "data/taxi_data_raw.csv"
 )
 
 context = gx.get_context(mode="file")
