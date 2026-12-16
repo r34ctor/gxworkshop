@@ -1,7 +1,7 @@
 import great_expectations as gx
 import pandas as pd
 
-# Create the data frame from the CSV file
+# Create the data frame from the CSV file. Update the path to the CSV file as needed.
 df = pd.read_csv(
     "data/taxi_data_raw.csv"
 )
